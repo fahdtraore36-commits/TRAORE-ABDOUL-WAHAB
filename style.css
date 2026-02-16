@@ -1,0 +1,309 @@
+body {
+    font-size: 15pt;
+    background-color: #0A0A0A;
+    color: #f4f4f9;
+    text-align: center;
+    
+}
+header {
+     background: linear-gradient(135deg, #0A0A0A, #ffd700);
+    color:   #0A0A0A;
+    text-align: center;
+    padding: 60px 20px;
+    border: #ffd700;
+    border-radius: 40px 40px 40px 40px;
+    margin-bottom: 100px;
+}
+.titre {
+    font-family: Playfair Display;
+}
+#pdp {
+    border-radius: 40px;
+    border: black;
+}
+/* Section Projets */
+.mes-projets {
+    background-color: #000; /* Fond noir comme sur ton screen */
+    padding: 50px 0;
+    overflow: hidden;
+}
+.pprojet {
+    border-radius: 20px;
+    margin: 5px;
+    width: 20px;
+    height: 10px;
+    
+}
+
+.titre-section {
+    color: white;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-family: sans-serif;
+}
+
+/* Container de défilement */
+.projects-container {
+    width: 100%;
+    overflow: hidden; /* Cache ce qui dépasse */
+    position: relative;
+}
+
+.projects-track {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    will-change: transform; /* Optimise les performances */
+}
+
+/* La Carte Projet */
+.project-card {
+    min-width: 280px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    border: 1px solid #333;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+    color: white;
+    text-align: center;
+}
+
+/* ZOOM FLUIDE - Ne bloque pas le défilement */
+.project-card:hover {
+    transform: scale(1.1);
+    border-color: #ffd700; /* Touche de doré */
+    z-index: 10;
+}
+.project-card {
+    text-decoration: none;
+    color: #f4f4f9;
+}
+/* Bouton d'ouverture */
+.about-section {
+    text-align: center;
+    padding: 40px;
+}
+
+.btn-about {
+    background: transparent;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-about:hover {
+    background: #ffd700;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+/* La Modale (Arrière-plan sombre) */
+.modal {
+    display: none; /* Caché par défaut */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px); /* Flou d'arrière-plan */
+}
+
+/* Contenu de la fenêtre */
+.modal-content {
+    background: #1a1a1a;
+    margin: 10% auto;
+    padding: 30px;
+    border: 1px solid #ffd700;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 20px;
+    position: relative;
+    color: white;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Bouton Fermer */
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 28px;
+    color: #ffd700;
+    cursor: pointer;
+}
+
+.about-details h2 { color: #ffd700; margin-bottom: 5px; }
+.subtitle { color: #888; font-style: italic; margin-bottom: 20px; }
+hr { border: 0.5px solid #333; margin: 15px 0; }
+.bio { line-height: 1.6; margin-top: 15px; color: #ccc; }
+.services-section {
+    padding: 60px 20px;
+    background-color: #000;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: #111;
+    padding: 40px 20px;
+    border-radius: 20px;
+    border: 1px solid #222;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.service-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.service-card h3 {
+    color: #ffd700; /* Touche dorée pour les titres */
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.service-card p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Effet de lévitation au survol */
+.service-card:hover {
+    transform: translateY(-10px); /* La carte monte */
+    border-color: #ffd700;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+    background: #1a1a1a;
+}
+.service-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Délai pour que les cartes apparaissent les unes après les autres */
+.service-card:nth-child(1) { animation-delay: 0.2s; }
+.service-card:nth-child(2) { animation-delay: 0.4s; }
+.service-card:nth-child(3) { animation-delay: 0.6s; }
+.service-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px auto;
+    color: #ffd700; /* Ta couleur dorée */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5)); /* Lueur dorée */
+}
+
+.service-icon svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+/* Animation au survol de la carte pour l'icône */
+.service-card:hover .service-icon svg {
+    transform: scale(1.2) rotate(5deg);
+    color: #fff; /* L'icône peut devenir blanche au survol pour flasher */
+    filter: drop-shadow(0 0 10px #ffd700);
+}
+.service-card:nth-child(4) { animation-delay: 0.8s; }
+h3 {
+    color: #ffd700;
+}
+.contact-section {
+    padding: 80px 20px 40px;
+    background-color: #000;
+    text-align: center;
+}
+
+.contact-text {
+    color: #888;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.social-item {
+    text-decoration: none;
+    color: white;
+    background: #111;
+    border: 1px solid #333;
+    padding: 15px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    color: #ffd700;
+}
+
+.social-item:hover {
+    border-color: #ffd700;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2);
+    background: #1a1a1a;
+}
+
+.social-item span {
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.footer {
+    border-top: 1px solid #222;
+    padding-top: 30px;
+    color: #444;
+    font-size: 0.9rem;
+}
